@@ -1,3 +1,7 @@
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
-for (const file of readdirSync('/input'))
-writeFileSync('/output/' + file.slice(0, -2) + 'out', readFileSync('/input/' + file, 'utf8').split('\n').slice(1).join('\n').replace(/(.)\1*/g, (line) => line.length + line[0]));
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { join, dirname, basename, resolve } from 'node:path';
+const INPUT = process.env.INPUT_DIR ?? '/input';
+for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
+  const path = resolve(join(INPUT, name));
+  writeFileSync(path.replace(/in/g, 'out'), readFileSync(path, 'utf8').split('\n').slice(1).join('\n').replace(/(.)\1*/g, (line, b) => line.length + b));
+}
